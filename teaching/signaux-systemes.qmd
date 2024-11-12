@@ -72,7 +72,7 @@ Vous avez ci-dessous les supports des cours et TD de signaux et systèmes au for
 
 :::{.callout-note}
 Cet enseignement fait aussi partie du master  de physique fondamentale "[Physique Appliquée et Ingénierie Physique](https://www.insa-centrevaldeloire.fr/fr/formation/master)" de l'{{< var INSA-CVL >}}.
-Ce master accueil des étudiants internationnaux, les supports sont donc en langue anlaise.
+Ce master accueil des étudiants internationaux, les supports sont donc en langue anglaise.
 :::
 
 
