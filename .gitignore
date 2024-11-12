@@ -1,0 +1,17 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+/.quarto/
+
+/_*.local
+/.venv/
+/.condaenv/
+*_cache/
+/env/
+/_site/
+/_site-free/
+/_site-quarto-pub/
+
+#*.rds
