@@ -78,13 +78,13 @@ copyright:
 categories: 
   - EMA
   - Modeling
-image: /images/publications/2019chenICRA.webp
+image: /images/publications/2019chenicra.webp
 ---
 
 ```{=html}
 <object title="Slides of the talk" data="/pdf/publications/2019chenICRA-slides.pdf" type="application/pdf" width="100%" height="480" aria-labelledby="Talk PDF slides">
 ```
-[![](/images/publications/2019chenICRA.webp)](/pdf/publications/2019chenICRA-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2019chenICRA-slides.pdf"}
+[![](/images/publications/2019chenicra.webp)](/pdf/publications/2019chenICRA-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2019chenICRA-slides.pdf"}
 ```{=html}
 </object>
 ```

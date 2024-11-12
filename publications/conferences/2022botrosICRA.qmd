@@ -76,7 +76,7 @@ copyright:
 categories: 
   - US imaging
   - Tracking
-image: /images/publications/2022botrosICRA.webp
+image: /images/publications/2022botrosicra.webp
 video:
   name: *title
   uploadDate: "2024-02-29 15:36:59.1709217419 +0100"
@@ -93,7 +93,7 @@ video:
 ```{=html}
 <object title="Slides of the talk" data="/pdf/publications/2022botrosICRA-slides.pdf" type="application/pdf" width="100%" height="480" aria-labelledby="Talk PDF slides">
 ```
-[![](/images/publications/2022botrosICRA.webp)](/pdf/publications/2022botrosICRA-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2022botrosICRA-slides.pdf"}
+[![](/images/publications/2022botrosicra.webp)](/pdf/publications/2022botrosICRA-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2022botrosICRA-slides.pdf"}
 ```{=html}
 </object>
 ```

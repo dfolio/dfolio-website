@@ -84,7 +84,7 @@ categories:
   - Motion analysis
   - Optimization
   - Janus particles 
-image: /images/publications/2022folioTCST.webp
+image: /images/publications/2022foliotcst.webp
 breadcrumb: 
   - name: "Publications"
     position: 1
