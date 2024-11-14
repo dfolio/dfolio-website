@@ -31,14 +31,14 @@ $black:    #000 !default;
 /// INSA color
 $gray-INSA               : #5F5F61;
 $red-INSA                : #E32518;
-$blue-INSA               : #004C6F;
+//$blue-INSA               : #004C6F;
 $magenta-INSA            : #9B0D45;
 $cyan-INSA               : #208896;
 $tan-INSA                : #846B5C;
 $yellow-INSA             : #E29200;
 
 // scss-docs-start color-variables
-$blue:    $blue-INSA;
+$blue:    rgb(110 196 235);;
 $indigo:  #6610f2 !default;
 $purple:  $magenta-INSA;
 $pink:    #d63384 !default;
@@ -121,6 +121,15 @@ $pre-bg:                    $code-bg;
 $pre-color:                 $code-color;
 $mono-background-color:     $code-bg;
 
+//link
+$link-color:                $blue;
+$link-color: if($link-color == $blue,
+                theme-override-value($theme-name, "link-color", $link-color),
+                $link-color);
+$link-shade-percentage:     20% !default;
+$link-hover-color:          shift-color($link-color, $link-shade-percentage) !default;
+$link-hover-decoration:     null !default;
+$link-transition:       color 0.5s;
 // Navigation element colors
 //$footer-bg: $body-bg;
 $navbar-bg:                 rgba($body-bg,.8);
