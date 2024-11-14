@@ -86,16 +86,25 @@ video:
 
 ## Media
 
-{{< video ../../media/2022botrosicra.webm title="Real-Time Microrobot Detection and Tracking based on Ultrasound Imaging using Deep Learning" >}}
+{{< video /media/2022botrosicra.webm title="Real-Time Microrobot Detection and Tracking based on Ultrasound Imaging using Deep Learning" >}}
 
 ## Slides
 
+<!--
 <object title="Slides of the talk" data="/pdf/publications/2022botrosicra-slides.pdf#view=Fit&navpanes=0&toolbar=0" type="application/pdf" width="100%" height="420" aria-labelledby="Talk PDF slides">
 [![](/images/publications/2022botrosicra.webp)](/pdf/publications/2022botrosicra-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2022botrosICRA-slides.pdf"}
 </object>
+```{=html}
+<object title="Slides of the talk" data="/pdf/publications/2022botrosicra-slides.pdf#view=Fit&navpanes=0&toolbar=0" type="application/pdf" width="100%" height="420" aria-labelledby="Talk PDF slides">
+<embed src="/pdf/publications/2022botrosicra-slides.pdf#view=Fit&navpanes=0&toolbar=0" type="application/pdf" />
+</object>
+```
+-->
+
+{{< pdf /pdf/publications/2022botrosicra-slides.pdf#view=Fit&navpanes=0&toolbar=0 title="Slides of the talk" image=/images/publications/2022botrosicra.webp width=100% height=420 >}}
+
 ## Funding
 This work was supported by the Region Centre Val de Loire Fund with the [BUBBLEBOT](/research/projects/BUBBLEBOT.qmd) project.
-
 
 ## See also
 
