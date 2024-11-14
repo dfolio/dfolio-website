@@ -4,15 +4,20 @@ canonical-url: https://dfolio.fr/research/CNU61/recommandations.html
 order: 2
 date: 2024-01-17 16:27:56.1705505276 +0100
 title: "Recommandations génerales"
-keywords: [dfolio, research, activities]
+keywords: [CNU, research, activities]
 description: >
-  Discussion de David FOLIO sur les recommandations à suivre pour la 61ème section CNU.
+  Discussion de David FOLIO sur les recommandations à suivre pour une demande d'évaluation par la 61ème section CNU.
 #toc: false
 author-block: true
 categories: [CNU, research]
 ---
 
-Pour postuler avec succès à une qualification, à une promotion ou à quoi que ce soit qui sollicite la {{< var CNU61fr >}}, il est **IMPORTANT** de bien respecter les instructions et les recommandations fournies par la section. 
+:::{.callout-warning}
+Cette page ne remplace pas les informations de la section {{< var CNU >}}. Les informations communiquées par les sections et sur le site web du {{< var CNU >}} sont **toujours** à privilégier.
+Certains site, même celui-ci, peuvent ne pas disposer des dernières spécifications du {{< var CNU >}}.
+:::
+
+Pour faire une demande de qualification, de promotion ou autre auprès de la {{< var CNU61fr >}}, il est **IMPORTANT** de bien respecter les instructions et les recommandations fournies par la section. 
 Toutes les informations nécessaires sont disponibles sur le site de la {{< var CNU61fr >}}.
 
 :::{.callout-important}
@@ -20,7 +25,7 @@ Toutes les informations nécessaires sont disponibles sur le site de la {{< var 
   _faciliter le travail des rapporteurs_.
 - Lorsque l'on présente des informations, il est important de les replacer dans leur contexte et d'en expliquer la pertinence. 
   Une simple énumération d'informations sans plus explication ne permet pas d'en évaluer la pertinence. 
-  Il est donc recommandé d'ajouter quelques mots complémentaires pour clarifier ce qui est fait ou ce à quoi elle se rapporte.  
+  Il est donc recommandé d'ajouter quelques mots complémentaires pour clarifier ce qui est fait ou ce à quoi elle se rapporte. 
 :::
 
 ## Votre liste de publications

@@ -3,14 +3,17 @@ lang: fr_FR
 canonical-url: https://dfolio.fr/research/cnu61/qualification.html
 order: 1
 date: 2024-01-09 16:14:21.1704812421 +0100
-title: "A propos de la qualification à la 61ème section du CNU"
-keywords: [dfolio, microrobotics, research, activities]
+title: "À propos de la qualification à la 61^ème^ section du CNU"
+keywords: [CNU, research, activities]
 description: >
   Discussion de David FOLIO sur la façon de se qualifier pour la 61ème section du CNU.
 #toc: false
 author-block: true
 categories: [CNU, research]
 ---
+:::{.callout-warning}
+Cette page ne remplace pas les informations de la section {{< var CNU >}}. Pour obtenir les informations les plus récentes, consultez le site web du {{< var CNU >}}. 
+:::
 
 Quand un candidat souhaite candidater pour obtenir la qualification de la {{< var CNU61fr >}}, 
 il est **IMPORTANT** de bien respecter les consignes et recommandations formuler par la section.
@@ -36,11 +39,11 @@ Tout d'abord, il est impératif que toute information contenue dans un dossier d
     :::
   
 - Il est également demandé de préciser le **statut** et la **section** (CNU ou CNRS) d'appartenance des membres du jury de thèse (ou HDR).
-- Les candidats dont les travaux relèvent de l'interdisciplinarité doivent motiver leur candidature en 61^ème^ section 
+- Les candidats dont les travaux relèvent de l'interdisciplinarité doivent motiver leur candidature pour {{< var CNU61fr >}}.
 
 Je recommande également de préciser:
 
-- La date de début de la thèse et éventuellement la durée en mois.
+- La date de début et de fin de la thèse et éventuellement la durée en mois.
 - Concernant la participation à des encadrements:
   - Pour les projets: le nombre et le niveau des étudiants.
   - Pour les stages et les thèses: l'encadrant/directeur principal et le pourcentage d'encadrements.
