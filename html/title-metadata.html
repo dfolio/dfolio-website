@@ -82,7 +82,7 @@ $elseif(abstract)$
     <div class="abstract-title">$labels.abstract$</div>
     $abstract$
   </div>
-  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keyword)$$keyword$$sep$, $endfor$</div>$endif$
+  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keywords)$$keywords$$sep$, $endfor$</div>$endif$
 </div>
 $elseif(citation.abstract)$
 <div class="abstract-block">
@@ -94,6 +94,6 @@ $elseif(citation.abstract)$
 </div>
 $elseif(keywords)$
 <div class="abstract-block">
-  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keyword)$$keyword$$sep$, $endfor$</div>$endif$
+  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keywords)$$keywords$$sep$, $endfor$</div>$endif$
 </div>
 $endif$
