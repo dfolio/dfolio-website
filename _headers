@@ -5,5 +5,19 @@
   Cache-Control: private, max-age=3600, stale-while-revalidate=3600
   Set-Cookie: cross-site-cookie=whatever; SameSite=Strict; Secure
   x-content-type-options: nosniff
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   x-xss-protection: 0
+  Content-Security-Policy: default-src 'self' https://dfolio.fr;
+
+/pdf/*
+  X-XSS-Protection: 1; mode=block
+  X-Robots-Tag: noindex, nofollow
+
+/images/*
+  X-XSS-Protection: 1; mode=block
+  X-Robots-Tag: noindex, nofollow
+  
+/media/*
+  X-XSS-Protection: 1; mode=block
+  X-Robots-Tag: noindex, nofollow
+
