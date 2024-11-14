@@ -42,7 +42,7 @@ links:
     aria-label: "pdf"
     icon: "bi bi-file-pdf"
     class: "btn btn-danger btn-sm"
-    href: "/pdf/publications/2017folioTRO.pdf"    
+    href: "/pdf/publications/2017foliotro.pdf"    
     rel: noopener nofollow
   - name: "Materials"
     aria-label: "materials"
@@ -51,7 +51,7 @@ links:
     href: https://ieeexplore.ieee.org/document/7829399/media#media
 citation: 
   url: https://ieeexplore.ieee.org/document/7829399
-  pdf-url: /pdf/publications/2017folioTRO.pdf
+  pdf-url: /pdf/publications/2017foliotro.pdf
   citation-key: 2017folioTRO
   type: article-journal
   genre: ACL
@@ -103,7 +103,7 @@ video:
   name: *title
   uploadDate: "2023-03-22 15:44:05.000000000 +0100"
   duration: "PT44S"
-  url: https://dfolio.fr/media/2017folioTRO.webm
+  url: https://dfolio.fr/media/2017foliotro.webm
   thumbnailUrl: ["https://dfolio.fr/images/publications/2017foliotro.webp"]
 breadcrumb: 
   - name: "Publications"
@@ -114,14 +114,14 @@ breadcrumb:
     item: "https://dfolio.fr/publications/articles/"
   - name: *title
     position: 3
-    item: "https://dfolio.fr/publications/articles/2017folioTRO.html"  
+    item: "https://dfolio.fr/publications/articles/2017foliotro.html"  
 ---
 
 ## Media
 
-{{< video ../../media/2017folioTRO.webm >}}
+{{< video ../../media/2017foliotro.webm >}}
 
-The video  showcases the successful two-dimensional magnetic resonance navigations of a magnetic microrobot through a complex fluidic vascular-like network inside the bore of a clinical resonance imaging (MRI) scanner. For successful magnetic resonance navigation (MRN) of a microrobot along consecutive channels, an autonomous navigation strategy is required. In particular, this strategy must take into account major MRI technological constraints and physiological perturbations, such as non-negligible pulsatile flow, limitations on the magnetic gradient amplitude, MRI overheating, susceptibility artifacts uncertainties, and more. To this end, we use a navigation planning framework based on _Pareto optimality_ to effectively address this multi-objective problem.
+The video  showcases the successful two-dimensional magnetic resonance navigation of a magnetic microrobot through a complex fluidic vascular-like network inside the bore of a clinical resonance imaging (MRI) scanner. For successful magnetic resonance navigation (MRN) of a microrobot along consecutive channels, an autonomous navigation strategy is required. In particular, this strategy must take into account major MRI technological constraints and physiological perturbations, such as non-negligible pulsatile flow, limitations on the magnetic gradient amplitude, MRI overheating, susceptibility artifacts uncertainties, and more. To this end, we use a navigation planning framework based on _Pareto optimality_ to effectively address this multi-objective problem.
 
 
 The supplementary files is available on the [publisher site](https://ieeexplore.ieee.org/document/7829399/media#media)

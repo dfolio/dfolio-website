@@ -81,22 +81,18 @@ video:
   name: *title
   uploadDate: "2024-02-29 15:36:59.1709217419 +0100"
   duration: "PT17S"
-  url: https://dfolio.fr/media/2021mellalRAL.webm
+  url: https://dfolio.fr/media/2022botrosicra.webm
 ---
 
 ## Media
 
-{{< video ../../media/2022botrosICRA.webm title="Real-Time Microrobot Detection and Tracking based on Ultrasound Imaging using Deep Learning" >}}
+{{< video ../../media/2022botrosicra.webm title="Real-Time Microrobot Detection and Tracking based on Ultrasound Imaging using Deep Learning" >}}
 
 ## Slides
 
-```{=html}
-<object title="Slides of the talk" data="/pdf/publications/2022botrosICRA-slides.pdf" type="application/pdf" width="100%" height="480" aria-labelledby="Talk PDF slides">
-```
-[![](/images/publications/2022botrosicra.webp)](/pdf/publications/2022botrosICRA-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2022botrosICRA-slides.pdf"}
-```{=html}
+<object title="Slides of the talk" data="/pdf/publications/2022botrosicra-slides.pdf#view=Fit&navpanes=0&toolbar=0" type="application/pdf" width="100%" height="420" aria-labelledby="Talk PDF slides">
+[![](/images/publications/2022botrosicra.webp)](/pdf/publications/2022botrosicra-slides.pdf "Click to download PDF slides"){rel="nofollow" .download-link download="2022botrosICRA-slides.pdf"}
 </object>
-```
 ## Funding
 This work was supported by the Region Centre Val de Loire Fund with the [BUBBLEBOT](/research/projects/BUBBLEBOT.qmd) project.
 

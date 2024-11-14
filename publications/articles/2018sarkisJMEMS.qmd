@@ -47,7 +47,7 @@ links:
     aria-label: "PDF"
     icon: "bi bi-file-pdf"
     class: "btn btn-danger btn-sm"
-    href: /pdf/publications/2018sarkisJMEMS.pdf
+    href: /pdf/publications/2018sarkisjmems.pdf
     rel: noopener nofollow
 citation: 
   number: 2

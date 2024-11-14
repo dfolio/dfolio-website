@@ -57,7 +57,7 @@ links:
     aria-label: "PDF"
     icon: "bi bi-file-pdf"
     class: "btn btn-danger btn-sm"
-    href: /pdf/publications/2016dahmenIJO.pdf
+    href: /pdf/publications/2016dahmenijo.pdf
     rel: noopener nofollow
 citation: 
   citation-key: 2016dahmenIJO

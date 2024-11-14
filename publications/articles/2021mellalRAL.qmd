@@ -3,7 +3,7 @@ type: journal
 date: 2021-10
 aliases: 
   - /publications/articles/2022mellalRAL.html
-canonical-url: https://dfolio.fr/publications/articles/2021mellalRAL.html  
+canonical-url: https://dfolio.fr/publications/articles/2021mellalral..html  
 title:  &title "Modeling and Characterization of Deformable Soft Magnetic Microrobot for Targeted Therapy"
 description: | 
   This letter discusses of the modeling and the characterization of
@@ -57,12 +57,12 @@ links:
     aria-label: "pdf"
     icon: "bi bi-file-pdf"
     class: "btn btn-danger btn-sm"
-    href: "/pdf/publications/2021mellalRAL.pdf"
+    href: "/pdf/publications/2021mellalral..pdf"
     rel: noopener nofollow
 citation: 
   url: https://ieeexplore.ieee.org/document/9521741
-  pdf-url: /pdf/publications/2021mellalRAL.pdf
-  citation-key: 2021mellalRAL
+  pdf-url: /pdf/publications/2021mellalral..pdf
+  citation-key: 2021mellalral.
   language: en-US
   type: article-journal
   genre: ACL
@@ -97,7 +97,7 @@ video:
   name: *title
   uploadDate: "2023-12-19 10:30:02.1702978202 +0100"
   duration: "PT47S"
-  url: https://dfolio.fr/media/2021mellalRAL.webm
+  url: https://dfolio.fr/media/2021mellalral.webm
 breadcrumb: 
   - name: "Publications"
     position: 1
@@ -107,13 +107,13 @@ breadcrumb:
     item: "https://dfolio.fr/publications/articles/"
   - name: *title
     position: 3
-    item: "https://dfolio.fr/publications/articles/2021mellalRAL.html"
+    item: "https://dfolio.fr/publications/articles/2021mellalral.html"
 ---
 
 
 ## Media
 
-{{< video ../../media/2021mellalRAL.webm title="Modeling and Characterization of Deformable Soft Magnetic Microrobot for Targeted Therapy" >}}
+{{< video ../../media/2021mellalral.webm title="Modeling and Characterization of Deformable Soft Magnetic Microrobot for Targeted Therapy" >}}
 
 The supplementary files is available on the [publisher site](https://ieeexplore.ieee.org/document/9521741/media#media)
 
