@@ -7,7 +7,9 @@
 [GitHub]: https://github.com "GitHub Inc. is a web-based hosting service for version control using Git."
 [GPL]: http://www.gnu.org/copyleft/gpl.html
 [HTML]: http://www.w3.org/TR/html5/ "HTML5 is a markup language used for structuring and presenting content on the World Wide Web"
+[HTML5]: http://www.w3.org/TR/html5/ "HTML5 is a markup language used for structuring and presenting content on the World Wide Web"
 [Inkscape]: https://inkscape.org/ "Draw freely: Inkscape is professional quality vector graphics software that uses the W3C open standard SVG (Scalable Vector Graphics) as its native format, and is free and open-source software."
+[JavaScript]: https://en.wikipedia.org/wiki/JavaScript "Programming language and core technology of the Web"
 [Jekyll]: https://jekyllrb.com/ "Jekyll is a simple, blog-aware, static site generator for personal, project, or organization sites. Jekyll is developed in Ruby by Tom Preston-Werner."
 [Jekyll-github]: http://github.com/jekyll/jekyll "Browse Jekyll on GitHub"
 [JQuery]: https://jquery.com/ "jQuery: The Write Less, Do More, JavaScript Library"
@@ -36,6 +38,7 @@
 
 [cc-by-3]: https://creativecommons.org/licenses/by/3.0/ "Creative Commons Attribution 4.0 International (CC BY 4.0)"
 [license]: /about/license/ "License and term of use of the content of  the content of dfolio(at)free website."
+
 
 [thesis]: ../../publications/thesis/folio2007thesis.qmd 
 [HDR]: ../../publications/thesis/folio2021hdr.qmd 
