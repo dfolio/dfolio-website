@@ -10,7 +10,7 @@ links:
     aria-label: "publications"
     icon: "bi bi-link-45deg"
     class: "btn btn-primary btn-sm"
-    href: ../../publications/index.qmd
+    href: ../../publications/index.html
   - name: "Quarto listing"
     aria-label: "URL"
     icon: "bi bi-box-arrow-up-right"
