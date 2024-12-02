@@ -1,10 +1,11 @@
 ---
 date: 2007-07-11
-canonical-url: https://dfolio.fr/publication/thesis/folio2007thesis.html
+canonical-url: https://dfolio.fr/publications/thesis/folio2007thesis.html
 aliases: 
   - /thesis/
   - /research/thesis/
   - /publications/theses/thesis/
+  - /publication/thesis/folio2007thesis.html
 type: thesis
 #lang: fr-FR
 title: "Stratégies de commande référencées multi-capteurs et gestion de la perte du signal visuel pour la navigation d'un robot mobile"

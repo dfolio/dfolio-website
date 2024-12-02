@@ -1,12 +1,13 @@
 ---
 type: thesis
 date: 2021-12-03
-canonical-url: https://dfolio.fr/publication/thesis/folio2021hdr.html
+canonical-url: https://dfolio.fr/publications/thesis/folio2021hdr.html
 aliases: 
   - /hdr/
   - /research/hdr/
   - /publications/hdr/
   - /publications/theses/hdr/
+  - /publication/thesis/folio2021hdr.html
 title: Magnetic Microrobotics for Biomedical Applications
 subtitle: Modeling, Simulation, Control and Validations
 pagetitle: D. Folio Habilitation
