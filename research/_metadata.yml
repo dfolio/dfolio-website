@@ -27,3 +27,6 @@ copyright:
   holder: David FOLIO
   #statement: "© 2024, D. Folio"
 license: "CC BY"
+
+website:
+  llms-txt: true

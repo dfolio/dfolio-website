@@ -7,11 +7,12 @@ description: >
   Discussion by David FOLIO about magnetic properties in microrobotics.
 image: https://dfolio.fr/images/research/ferromagnetic.webp
 bibliography: [../../references.bib,../../dfolio.bib]
-html-math-method: mathjax
-mathjax: true
 author-block: true
 categories: 
   - Magnetic microrobots
+format:
+  html:
+    html-math-method: mathjax
 ---
 
 ## Magnetization {#sec-magnetization}

@@ -29,7 +29,6 @@ project:
     - sw.js
 
 website:
-  bread-crumbs: true
   title: &title "dfolio' website"
   description: &description "D. Folio is an associate professor (Dr. Habil) at INSA Centre Val de Loire, researching in microrobotics."
   image: &logo "/favicon.svg"
@@ -38,6 +37,9 @@ website:
   #site-url: https://dfolio.quarto.pub
   site-url: https://dfolio.fr
   repo-url: https://github.com/dfolio/dfolio-website
+  
+  bread-crumbs: true
+  # llms-txt: true
   search: true
 
   cookie-consent:

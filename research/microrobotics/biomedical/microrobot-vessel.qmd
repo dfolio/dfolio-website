@@ -14,6 +14,9 @@ author-block: true
 categories: 
   - Biomedical application
   - Microrobotics
+format:
+  html:
+    html-math-method: mathjax
 ---
 
 To develop reliable and efficient navigation strategies for magnetic  microrobots evolving in a vascular-like network 

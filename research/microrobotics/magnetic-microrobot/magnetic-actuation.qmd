@@ -11,12 +11,13 @@ description: >
   Discussion by David FOLIO about magnetic microrobots
 image: https://dfolio.fr/images/research/magnetic-actuation-a.webp
 bibliography: [../../references.bib,../../dfolio.bib]
-html-math-method: mathjax
-mathjax: true
 author-block: true
 categories: 
   - Magnetic microrobots
   - Microrobotics
+format:
+  html:
+    html-math-method: mathjax
 ---
 
 Commonly, the choice of the [microrobots](../index.qmd) depends on the considered
@@ -92,4 +93,3 @@ In contrast,  bead pulling remains a more appropriate propulsion scheme in the a
 To maximize either the magnetic pulling
 force \eqref{eq-Fm} or the torque \eqref{eq-Tm}, the microrobot should possess
 strong magnetization $\vb{M}$, which depends on its [magnetic properties](magnetic-properties.qmd).
-
