@@ -12,6 +12,7 @@ description: >
 image: https://dfolio.fr/images/research/magnetic-actuation-a.webp
 bibliography: [../../references.bib,../../dfolio.bib]
 html-math-method: mathjax
+mathjax: true
 author-block: true
 categories: 
   - Magnetic microrobots

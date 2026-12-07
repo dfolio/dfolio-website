@@ -6,10 +6,10 @@ title: "Microrobot in vascular like environement"
 keywords: [dfolio, microrobotics, research, activities]
 description: >
   Discussion by David FOLIO about microrobots in vascular like environment.
-#toc: false
 image: https://dfolio.fr/images/research/model-vessel.webp
 bibliography: [../../references.bib,../../dfolio.bib]
 html-math-method: mathjax
+mathjax: true
 author-block: true
 categories: 
   - Biomedical application
