@@ -15,5 +15,5 @@
   
 [[plugins]]
 # package = "netlify-plugin-amp-server-side-rendering"
-package = "@quarto/netlify-plugin-quarto"
+# package = "@quarto/netlify-plugin-quarto"
 
