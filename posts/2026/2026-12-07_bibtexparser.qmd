@@ -1,0 +1,143 @@
+---
+title: "Manage your references with Python and Quarto"
+description: "How to switch from RefManageR to a pure-Python bibtexparser workflow to organize, style, and render IEEE citations with SEO microdata in Quarto."
+date: "2026-12-07 12:00:00 +0100"
+image: https://docs.python.org/3/_static/py.svg
+image-alt: "Python logo"
+categories: [article, bibliography, quarto, python, Q&A]
+links:
+  - name: "References"
+    aria-label: "References"
+    icon: "bi bi-link-45deg"
+    class: "btn btn-primary btn-sm"
+    href: ../../research/references.qmd
+  - name: "Previous post (RefManageR)"
+    aria-label: "Previous post with RefManageR"
+    icon: "bi bi-arrow-left"
+    class: "btn btn-outline-secondary btn-sm"
+    href: ../2024/2024-04-29_refmanager.qmd
+  - name: "bibtexparser"
+    aria-label: "bibtexparser documentation"
+    icon: "bi bi-box-arrow-up-right"
+    class: "btn btn-success btn-sm"
+    href: https://bibtexparser.readthedocs.io/
+code-annotations: select
+engine: jupyter
+jupyter: python3
+---
+
+# Introduction
+
+In a [previous post](../2024/2024-04-29_refmanager.qmd), I explained how to build a structured, custom-styled [references page](../../research/references.qmd) in [Quarto]using R and the [RefManageR](https://docs.ropensci.org/RefManageR/) package.
+While that setup worked well for several years, maintaining an R environment solely for bibliography rendering—when the rest of my scientific computing and website workflows rely on Python—added unnecessary overhead.
+
+As hinted in that earlier note, [Quarto] natively supports [Python code blocks](https://quarto.org/docs/computations/python.html) via Jupyter.
+Moving the bibliography pipeline to pure Python eliminates the R dependency, simplifies custom [IEEE CSL](https://github.com/citation-style-language/styles/blob/master/ieee.csl) formatting across entry types, and lets us enrich every citation with semantic HTML and Schema.org microdata for search engine optimization (SEO).
+
+:::{.callout-important title="Goals of the Python migration"}
+- Parse full [BibLaTeX] and [BibTeX] `.bib` files (including `@String` abbreviations and custom fields like `entrysubtype` or `hal_id`) in pure Python.
+- Categorize and sort entries (`ydnt`: newest first) without mutating complex S4/environment objects.
+- Render clean HTML/Markdown following **IEEE CSL** conventions across articles, proceedings, communications, and theses.
+- Highlight my name, underline supervised researchers during their supervision period, link ORCID profiles, and embed Schema.org `Person` metadata.
+:::
+
+# Parsing Bib(La)TeX with `bibtexparser`
+
+To handle BibLaTeX fields (`journaltitle`, `entrysubtype`, `hal_id`, `date`) and `@String` macros cleanly, [`bibtexparser` (v2)](https://bibtexparser.readthedocs.io/) provides a modular middleware pipeline:
+
+```bash
+pip install --pre --upgrade bibtexparser
+```
+
+In a dedicated module (`ieee_style.py`), `ResolveStringReferencesMiddleware` expands `@String` definitions automatically and normalizes every entry into a plain Python dictionary:
+
+```python
+from pathlib import Path
+import bibtexparser
+from bibtexparser.middlewares import ResolveStringReferencesMiddleware
+
+def load_bib(bib_path: str | Path) -> list[dict[str, str]]:
+    """Load and normalize BibTeX/BibLaTeX entries into plain dictionaries."""
+    raw_text = Path(bib_path).read_text(encoding="utf-8")
+    library = bibtexparser.parse_string(
+        raw_text,
+        append_middleware=[ResolveStringReferencesMiddleware()],  # <1>
+    )
+
+    entries: list[dict[str, str]] = []
+    for entry in library.entries:
+        record = {
+            "key": entry.key,
+            "entrytype": entry.entry_type.lower(),
+        }
+        for field in entry.fields:
+            record[field.key.lower()] = str(field.value).strip()
+        entries.append(record)
+    return entries
+```
+
+1. Expands `@String` journal/publisher macros defined at the top of the `.bib` file.
+
+## Filtering and sorting entries
+
+Instead of R subsetting (`bib[c(bibtype="Article", entrysubtype="!ACLN")]`), a concise `filter_and_sort()` helper filters by `entrytype` or `entrysubtype` and sorts entries chronologically descending (`ydnt`):
+
+```python
+bib_all = load_bib("references.bib")
+bib_acl = filter_and_sort(bib_all, entrytype="article", exclude_subtype="ACLN")
+bib_acln = filter_and_sort(bib_all, entrytype="article", entrysubtype="ACLN")
+bib_act = filter_and_sort(bib_all, entrytype="inproceedings")
+bib_theses = filter_and_sort(bib_all, entrytype="thesis")
+```
+
+
+In your `.qmd` file, replace Knitr inline expressions (`` `r length(bib)` ``) with [Quarto]'s Jupyter inline syntax, such as:
+
+```{markdown}
+My scientific activities have led to `{{python}} len(bib_all)` publications,
+including [`{{python}} len(bib_acl)` articles](#ACL){.link} (ACL) and
+[`{{python}} len(bib_act)` proceedings](#ACT){.link} (ACT).
+```
+
+And render each bibliography section with `IPython.display.Markdown`, like:
+
+
+```{markdown}
+### Articles in referenced journals (ACL) {#ACL}
+
+```{{python}}
+#| label: acl
+#| echo: false
+#| output: asis
+from IPython.display import Markdown, display
+
+display(Markdown(format_ieee_list(bib_acl)))
+```
+```
+
+
+## Custom IEEE CSL Style, Author Roles & SEO
+
+Where [RefManageR] required overriding internal environment functions (`fmtJTitle`, `formatArticle`, `fmtDOI`, `shortName`, etc.), Python lets us separate author parsing from CSL entry rendering cleanly.
+
+### Author formatting, ORCID links & Schema.org microdata
+
+Each author string (`First Last` or `Last, First`) is parsed into a `ParsedName` dataclass.
+Depending on the author and publication year
+
+- My own name receives `.bib-me`
+- Supervised students/postdocs receive `.bib-supervised` for works published up to their supervision `end_year`.
+- Every author entry includes `itemscope itemtype="https://schema.org/Person"` with `givenName`, `familyName`, and a `<meta itemprop="name" ...>` tag for structured search indexing
+
+### IEEE CSL punctuation & SCSS styling
+
+`format_ieee_list()` handles `article`, `inproceedings`, `incollection`/`inbook`, `thesis`, and oral communications following IEEE CSL rules.
+
+Combined with hanging-indent `.csl-entry` rules and theme-aware CSS variables.
+
+:::{.callout-tip}
+You can see the live output on my [suspicious link removed][cite: 3, 8].
+If you have suggestions or improvements for the Python parser or CSL rules, feel free to share them in the comments below!
+:::
+
+{{< include ../_links.qmd >}}
