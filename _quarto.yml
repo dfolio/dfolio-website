@@ -265,7 +265,7 @@ format:
 csl: research/Thesis-ieee-style.csl
 
 execute:
-  freeze: false  # auto
+  freeze: auto
   echo: false
   message: false
   warning: false
