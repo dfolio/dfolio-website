@@ -5,7 +5,6 @@ title: "Magnetic properties"
 keywords: [dfolio, microrobotics, research, activities]
 description: >
   Discussion by David FOLIO about magnetic properties in microrobotics.
-#toc: false
 image: https://dfolio.fr/images/research/ferromagnetic.webp
 bibliography: [../../references.bib,../../dfolio.bib]
 html-math-method: mathjax
