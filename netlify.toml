@@ -13,7 +13,5 @@
   status = 301
   query = {path = ":path"}
   
-# [[plugins]]
-# package = "netlify-plugin-amp-server-side-rendering"
-# package = "@quarto/netlify-plugin-quarto"
-
+[[plugins]]
+package = "@quarto/netlify-plugin-quarto"
