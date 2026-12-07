@@ -15,10 +15,8 @@ author:
 toc: true
 minimal: false
 adsense: true
-format:
-  html:
-    include-in-header: html/mathjax.html
-    html-math-method: mathjax
+math: true
+html-math-method: mathjax
 ---
 
 # Markdown Basics

@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "netlify-plugin-amp-server-side-rendering": "^1.0.2"
+  },
+  "allowScripts": {
+    "@ampproject/toolbox-optimizer@2.4.0": true
+  }
+}

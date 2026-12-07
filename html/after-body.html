@@ -1,34 +1,29 @@
 $if(title-block-meta)$
 $else$
 <footer id="footer-block" class="quarto-footer-block default h-entry">
-$if(author)$
+$if(by-author)$
 <div class="quarto-footer-meta-authors">
-<div class="quarto-footer-meta-contents authors">
-  <span class="quarto-footer-meta-heading">$labels.authors$</span>:
-  <span class="quarto-footer-meta-contents">$for(by-author)$<span class="p-author h-card">
-    $if(by-author.url)$<a href="$by-author.url$">$endif$$by-author.name.literal$$if(by-author.url)$</a>$endif$</span>$sep$, $endfor$</span>
+  <div class="quarto-footer-meta-contents authors">
+    <span class="quarto-footer-meta-heading">$labels.authors$</span>:
+    <span class="quarto-footer-meta-contents">$for(by-author)$<span class="p-author h-card">$if(it.url)$<a href="$it.url$">$endif$$it.name.literal$$if(it.url)$</a>$endif$</span>$sep$, $endfor$</span>
+  </div>
 </div>
 $endif$
+$if(date)$
 <div class="quarto-footer-meta-date">
-  $if(date)$<span class="quarto-footer-meta-heading">$labels.published$:</span> <span class="date">$date$</span>
-  $if(date-modified)$; <!--<span class="quarto-footer-meta-heading">$labels.modified$:</span> <span class="date">$date-modified$</span>-->$endif$
-  $endif$
+  <span class="quarto-footer-meta-heading">$labels.published$:</span> <span class="date">$date$</span>
 </div>
-</div>
+$endif$
 </footer>
 $endif$
-$if(scite-badge)$
-<script async type="application/javascript" src="https://cdn.scite.ai/badge/scite-badge-latest.min.js"></script>
-$endif$
-$if(adsense)$
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8144330076490130" crossorigin="anonymous"></script>
-$endif$
+
+$if(scite-badge)$<script async src="https://cdn.scite.ai/badge/scite-badge-latest.min.js"></script>$endif$
+$if(ads.adsense)$<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$ads.adsense$" crossorigin="anonymous" cookie-consent="targeting"></script>$endif$
 <script type="module">
-  const registerServiceWorker = async () => {
+const registerServiceWorker = async () => {
   if ('serviceWorker' in navigator) {
     try {
-      //const registration = await navigator.serviceWorker.register('/sw.js',{scope: './',});
-      const registration = await navigator.serviceWorker.register('/injectManifest.js',{scope: './',});
+      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
       if (registration.installing) {
         console.log('[SW installing]');
       } else if (registration.waiting) {
@@ -43,7 +38,7 @@ $endif$
 };
 registerServiceWorker();
 </script>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWQGCQ6"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+
+$if(ads.google-tag-manager)$
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=$ads.google-tag-manager$" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+$endif$

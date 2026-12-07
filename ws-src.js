@@ -1,17 +1,45 @@
-importScripts('https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js');
-// Include offline.html in the manifest
-workbox.precaching.precacheAndRoute(self.__WB_MANIFEST);
+import { clientsClaim } from 'workbox-core';
+import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
+import { registerRoute } from 'workbox-routing';
+import { NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
+import { ExpirationPlugin } from 'workbox-expiration';
 
-workbox.routing.registerRoute(
-  new RegExp('\.js$'),
-  new workbox.strategies.CacheFirst({ cacheName: 'scripts-cache',})
-);
-workbox.routing.registerRoute(
-  new RegExp('\.css$'),
-  new workbox.strategies.CacheFirst({ cacheName: 'styles', })
+self.skipWaiting();
+clientsClaim();
+cleanupOutdatedCaches();
+
+// Workbox injects the manifest directly into the empty array below
+precacheAndRoute([]);
+
+// HTML navigation requests: prefer fresh content from Netlify, fall back to cache offline
+registerRoute(
+  ({ request, url }) =>
+    url.origin === self.location.origin &&
+    (request.mode === 'navigate' || request.destination === 'document'),
+  new NetworkFirst({
+    cacheName: 'dfolio-html-cache',
+    networkTimeoutSeconds: 4,
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 80,
+        maxAgeSeconds: 60 * 60 * 24 * 7
+      })
+    ]
+  })
 );
 
-workbox.recipes.googleFontsCache();
-workbox.recipes.pageCache();
-workbox.recipes.staticResourceCache();
-workbox.recipes.imageCache();
+// Same-origin static assets (CSS, JS, fonts, images)
+registerRoute(
+  ({ request, url }) =>
+    url.origin === self.location.origin &&
+    ['style', 'script', 'font', 'image'].includes(request.destination),
+  new StaleWhileRevalidate({
+    cacheName: 'dfolio-static-cache',
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 150,
+        maxAgeSeconds: 60 * 60 * 24 * 30
+      })
+    ]
+  })
+);

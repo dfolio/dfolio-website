@@ -15,3 +15,7 @@
 /_site-quarto-pub/
 
 #*.rds
+
+**/*.quarto_ipynb
+
+node_modules/

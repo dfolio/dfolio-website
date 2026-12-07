@@ -16,22 +16,33 @@ image: /images/logo-df.webp
 image-alt: "references logo"
 image-width: 80%
 image-height: 80%
+engine: jupyter
+jupyter: python3
 ---
 
-```{r bib-data}
-#| output: false
-source(file = "ieee_style.R")
-bibACL <- ieee_style$setIndex(bib[c(bibtype="Article",entrysubtype="!ACLN")])
-bibDO  <- ieee_style$setIndex(bib[entrysubtype="DO"])
-bibOS  <- ieee_style$setIndex(bib[entrysubtype="OS"])
-bibACT <- ieee_style$setIndex(bib[bibtype="InProceedings"])
+```{python}
+#| label: bib-data
+#| echo: false
+from IPython.display import Markdown, display
+
+from ieee_style import load_bib, filter_and_sort, format_ieee_list
+
+bib_all = load_bib("dfolio.bib")
+bib_acl = filter_and_sort(bib_all, entrytype="article", exclude_subtype="ACLN")
+bib_acln = filter_and_sort(bib_all, entrytype="article", entrysubtype="ACLN")
+bib_do = filter_and_sort(bib_all, entrytype="InCollection", entrysubtype="DO")
+bib_os = filter_and_sort(bib_all, entrysubtype="OS")
+bib_act = filter_and_sort(bib_all, entrytype="inproceedings")
+bib_inv = filter_and_sort(bib_all, entrysubtype="INV")
+bib_com = filter_and_sort(bib_all, entrysubtype="COM")
+bib_theses = filter_and_sort(bib_all, entrytype="thesis")
 ```
- 
-My scientific activities have led to `r length(bib)` publications,
-including [`r length(bibACL)` articles](#ACL){.link} (ACL), 
-[`r length(bibDO)` guest editorial](#DO) (DO), 
-[`r length(bibOS)`  books chapter](#OS) (OS) and 
-[`r length(bibACT)` proceedings](#ACT) (ACT).
+
+My scientific activities have led to `{python} len(bib_all)` publications,
+including [`{python} len(bib_acl)` articles](#ACL){.link} (ACL),
+[`{python} len(bib_do)` guest editorial](#DO) (DO),
+[`{python} len(bib_os)` book chapters](#OS) (OS), and
+[`{python} len(bib_act)` proceedings](#ACT) (ACT).
 
 Most of the documents hereafter are also shared or listed on the following academic social networks and scholarly literature databases:
 
@@ -66,73 +77,82 @@ You may also be interested in the [publications page](../publications/index.qmd)
 
 ### Articles in referenced journals (ACL) {#ACL}
 
-```{r acl}
-#| results: asis
+```{python}
+#| label: acl
 #| echo: false
-print(bibACL)
+#| output: asis
+display(Markdown(format_ieee_list(bib_acl)))
 ```
 
 ###   Articles in unreferenced journals (ACLN) {#ACLN}
 
-```{r acln}
-#| results: asis
+```{python}
+#| label: acln
 #| echo: false
-print(ieee_style$setIndex(bib[entrysubtype="ACLN"]))
+#| output: asis
+display(Markdown(format_ieee_list(bib_acln)))
 ```
 
 ## Books 
 
 ### Guest Editor (DO) {#DO}
-```{r do}
-#| results: asis
+
+```{python}
+#| label: do
 #| echo: false
-print(ieee_style$setIndex(bibDO)) #, .opts = list(check.entries = FALSE, sorting = "ydnt"))
+#| output: asis
+display(Markdown(format_ieee_list(bib_do)))
 ```
 
 ###  Book Chapter (OS) {#OS}
 
-```{r os}
-#| results: asis
+```{python}
+#| label: os
 #| echo: false
-print(bibOS)
+#| output: asis
+display(Markdown(format_ieee_list(bib_os)))
 ```
 
 ## Proceedings (ACT) {#ACT}
 
-```{r act}
-#| results: asis
+```{python}
+#| label: act
 #| echo: false
-print(bibACT)
+#| output: asis
+display(Markdown(format_ieee_list(bib_act)))
 ```
 
 ## Oral Communications {#sec-ORAL}
 
-
 ### Invited Speaker (INV) {#INV}
 
-```{r inv}
-#| results: asis
+```{python}
+#| label: inv
 #| echo: false
-print(ieee_style$setIndex(bib[entrysubtype="INV"])) # .opts = list(check.entries = FALSE, sorting = "ydnt"))
+#| output: asis
+display(Markdown(format_ieee_list(bib_inv)))
 ```
 
 ### Communications in Conferences (COM) {#COM}
 
-```{r com}
-#| results: asis
+```{python}
+#| label: com
 #| echo: false
-print(ieee_style$setIndex(bib[entrysubtype="COM"]))# .opts = list(check.entries = FALSE, sorting = "ydnt"))
+#| output: asis
+display(Markdown(format_ieee_list(bib_com)))
 ```
 
 ## Theses {#THESES}
 
-```{r theses}
-#| results: asis
+```{python}
+#| label: theses
 #| echo: false
-print(ieee_style$setIndex(bib[bibtype="thesis"]))
+#| output: asis
+display(Markdown(format_ieee_list(bib_theses)))
 ```
 
 # Acknowledgments {.appendix}
+
 :::{.callout-note}
 This page references was generated using the [RefManageR](https://docs.ropensci.org/RefManageR/  "RefManageR package") package with a custom bibliography style. Some information is published in the [post issued 2024/04/29](../posts/2024/2024-04-29_refmanager.qmd).
 :::

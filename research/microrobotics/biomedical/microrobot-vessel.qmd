@@ -9,10 +9,7 @@ description: >
 #toc: false
 image: https://dfolio.fr/images/research/model-vessel.webp
 bibliography: [../../references.bib,../../dfolio.bib]
-format:
-  html:
-    include-in-header: ../../../html/mathjax.html
-    html-math-method: mathjax
+html-math-method: mathjax
 author-block: true
 categories: 
   - Biomedical application

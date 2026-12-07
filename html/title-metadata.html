@@ -4,66 +4,64 @@ $if(by-affiliation/first)$
   <div class="quarto-title-meta-heading">$labels.affiliations$</div>
   $for(by-author)$
   <div class="quarto-title-meta-contents">
-    <p class="author$if(by-author.attributes.supervised)$ supervised$endif$">
-    $title-metadata-author.html()$
+    <p class="author$if(it.attributes.supervised)$ supervised$endif$">
+      $title-metadata-author.html()$
     </p>
   </div>
-  $if(by-author.affiliations)$
   <div class="quarto-title-meta-contents">
-    $for(by-author.affiliations)$
+    $for(it.affiliations)$
     <p class="affiliation">
-      $if(it.url)$<a href="$it.url$" class="url external" rel="noopener noreferrer">$endif$$it.name$$if(it.url)$</a>$endif$
+      $if(it.url)$<a href="$it.url$" class="url external" rel="noopener noreferrer">$it.name$</a>$else$$it.name$$endif$
     </p>
     $endfor$
   </div>
-  $endif$
   $endfor$
 </div>
-$endif$
-$if(by-affiliation)$
 $elseif(by-author)$
 <div class="quarto-title-meta by-author">
   <div>
     <div class="quarto-title-meta-heading">$labels.authors$</div>
     <div class="quarto-title-meta-contents">
-      $for(by-author)$<p class="author$if(by-author.attributes.supervised)$ supervised$endif$">
-      $title-metadata-author.html()$
-      </p>$endfor$
+      $for(by-author)$
+      <p class="author$if(it.attributes.supervised)$ supervised$endif$">
+        $title-metadata-author.html()$
+      </p>
+      $endfor$
     </div>
   </div>
 </div>
 $endif$
-<div class="quarto-title-meta date">
+
 $if(date)$
+<div class="quarto-title-meta date">
   <div class="quarto-title-meta-heading">$labels.published$</div>
   <div class="quarto-title-meta-contents">
     <p class="date"><time datetime="$date$">$date$</time></p>
   </div>
+</div>
 $elseif(citation.issued)$
+<div class="quarto-title-meta date">
   <div class="quarto-title-meta-heading">$labels.published$</div>
   <div class="quarto-title-meta-contents">
     <p class="date-modified">$citation.issued$</p>
   </div>
-$endif$
-$if(date-modified)$
-<!--
-  <div class="quarto-title-meta-heading">$labels.modified$</div>
-  <div class="quarto-title-meta-contents">
-    <p class="date-modified">$date-modified$</p>
-  </div>
-  -->
-$endif$
 </div>
+$endif$
+
 $if(links)$
 <div class="quarto-title-links">
   <ul class="list-group list-group-horizontal fs-7">
-$for(links)$
-  <li class="list-group-item px-1"><a rel="$if(links.rel)$$links.rel$$else$nofollow noopener noreferrer$endif$" href="$links.href$"$if(links.class)$ class="$links.class$"$endif$ title="$if(links.title)$$links.title$$else$Access the $links.name$$endif$">$if(links.icon)$<i class="$links.icon$" rel="img"$if(links.aria-label)$ aria-label="$links.aria-label$"$endif$></i>$endif$ $links.name$</a></li>
-$endfor$
-</ul>
-$if(scite-badge)$$if(doi)$
-<div class="scite-badge" data-doi="$doi$" data-layout="horizontal" data-tooltip-placement="right" data-show-zero="false" data-small="true" data-show-labels="false" data-tally-show="true"></div>
-$endif$$endif$
+    $for(links)$
+    <li class="list-group-item px-1">
+      <a rel="$if(it.rel)$$it.rel$$else$nofollow noopener noreferrer$endif$" href="$it.href$"$if(it.class)$ class="$it.class$"$endif$ title="$if(it.title)$$it.title$$else$Access the $it.name$$endif$">
+        $if(it.icon)$<i class="$it.icon$"$if(it.aria-label)$ aria-label="$it.aria-label$"$else$ aria-hidden="true"$endif$></i>$endif$ $it.name$
+      </a>
+    </li>
+    $endfor$
+  </ul>
+  $if(scite-badge)$$if(doi)$
+  <div class="scite-badge" data-doi="$doi$" data-layout="horizontal" data-tooltip-placement="right" data-show-zero="false" data-small="true" data-show-labels="false" data-tally-show="true"></div>
+  $endif$$endif$
 </div>
 $elseif(doi)$
 <div class="quarto-title-doi">
@@ -75,6 +73,7 @@ $elseif(doi)$
   </div>
 </div>
 $endif$
+
 $if(hide-abstract)$
 $elseif(abstract)$
 <div class="abstract-block">
@@ -82,7 +81,7 @@ $elseif(abstract)$
     <div class="abstract-title">$labels.abstract$</div>
     $abstract$
   </div>
-  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keywords)$$keywords$$sep$, $endfor$</div>$endif$
+  $if(keywords)$<div class="keywords"><span class="keywords-title">$if(labels.keywords)$$labels.keywords$$else$Keywords$endif$:</span> $for(keywords)$$it$$sep$, $endfor$</div>$endif$
 </div>
 $elseif(citation.abstract)$
 <div class="abstract-block">
@@ -90,10 +89,10 @@ $elseif(citation.abstract)$
     <div class="abstract-title">$labels.abstract$</div>
     $citation.abstract$
   </div>
-  $if(citation.keyword)$<div class="keywords"><span class="keywords-title">Keywords:</span> $citation.keyword$</div>$endif$
+  $if(citation.keyword)$<div class="keywords"><span class="keywords-title">$if(labels.keywords)$$labels.keywords$$else$Keywords$endif$:</span> $citation.keyword$</div>$endif$
 </div>
 $elseif(keywords)$
 <div class="abstract-block">
-  $if(keywords)$<div class="keywords"><span class="keywords-title">Keywords:</span> $for(keywords)$$keywords$$sep$, $endfor$</div>$endif$
+  <div class="keywords"><span class="keywords-title">$if(labels.keywords)$$labels.keywords$$else$Keywords$endif$:</span> $for(keywords)$$it$$sep$, $endfor$</div>
 </div>
 $endif$

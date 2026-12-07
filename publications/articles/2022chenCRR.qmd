@@ -43,7 +43,7 @@ links:
     aria-label: "PDF"
     icon: "bi bi-file-pdf"
     class: "btn btn-danger btn-sm"
-    href: /pdf/publications/2022chencrrll .pdf
+    href: /pdf/publications/2022chencrr.pdf
     rel: noopener nofollow
 citation: 
   citation-key: 2022chenMicromachines

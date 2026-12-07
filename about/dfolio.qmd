@@ -15,10 +15,6 @@ profile: true
 rss: /posts/posts.xml 
 include-in-header: 
   - text: '<script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>'
-comments: 
-  giscus:
-    repo: dfolio/dfolio
-    loading: lazy
 ---
 ## Overview
 

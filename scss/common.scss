@@ -1,4 +1,5 @@
 /*-- scss:uses --*/
+
 /*-- scss:functions --*/
 /*-- scss:defaults --*/
 /*https://quarto.org/docs/output-formats/html-themes-more.html#bootstrap-bootswatch-layering*/
@@ -10,10 +11,9 @@ $enable-rounded:          true !default;
 $enable-shadows:          true;
 $enable-gradients:        true;
 $enable-transitions:      true !default;
-//$enable-grid-classes:   true;//ues quarto default
 $enable-print-styles:     true;
 $enable-print-dark:       true;
-$enable-responsive-font-sizes: true!default;
+$enable-responsive-font-sizes: true !default;
 $enable-smooth-scroll:    false !default;
 $enable-validation-icons: true !default;
 
@@ -25,7 +25,6 @@ $prefix:                  df-;
 $spacer: 1rem !default;
 // Body
 $sidebar-width:         500px !default;
-//$grid-body-width:       900px !default;
 
 // Body
 $body-text-align:           null !default;
@@ -34,12 +33,11 @@ $body-text-align:           null !default;
 // stylelint-disable value-keyword-case
 $font-family-sans-serif:  "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
 $font-family-monospace: "Noto Sans Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-$font-family-serif:       "Noto Serif", JXZERO, MJXTEXM, "Times New Roman",Times, serif;
-// stylelint-enable value-keyword-case
+$font-family-serif:       "Noto Serif", JXZERO, MJXTEXM, "Times New Roman", Times, serif;
 $font-family-base:            $font-family-sans-serif !default;
 $font-family-code:            $font-family-monospace !default;
 // stylelint-enable value-keyword-case
-$font-size-base:              1rem !default; // Assumes the browser default, typically `16px`
+$font-size-base:              1rem !default;
 $font-size-sm:                $font-size-base * .875 !default;
 $font-size-min:               0.75rem;
 $font-size-foot:              max(($font-size-base * .875), $font-size-min);
@@ -72,93 +70,84 @@ $font-sizes: (
   7: $font-size-sm,
 );
 // scss-docs-end font-sizes
+
 // border
 $border-width:        2px;
 $border-radius:       4px !default;
 
 // Buttons
-$input-btn-padding-y:   .25rem ;
-$input-btn-padding-x:   .5rem ;
+$input-btn-padding-y:   .25rem;
+$input-btn-padding-x:   .5rem;
 $input-btn-line-height: calc($line-height-base * 0.66);
 
 // Figures
 $caption-font-size:    $font-size-sm;
-//list group
+// list group
 $list-group-item-padding-y: calc($spacer * 0.25) !default;
 
-//link
+// link
 $link-decoration:           underline;
+
 /* Callout customization */
-// Formatting
 $callout-border-width:  5px !default;
 $callout-border-scale:  0% !default;
 $callout-icon-scale:    10% !default;
 $callout-margin-top:    1.25rem !default;
 $callout-margin-bottom: 1.25rem !default;
-//theorem
+
+// theorem
 $theorem-border-width:  $callout-border-width !default;
 $theorem-margin-top:    1.25rem !default;
 $theorem-margin-bottom: 1.25rem !default;
 
+$web-font-path: "https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" !default;
 /*-- scss:mixins --*/
-@mixin text-shadow($color) {
-  text-shadow: 0 0 1px rgba($color, .6), 0 0 3px rgba($color, .5), 0 0 .5rem rgba($color, .3), 0 0 2rem rgba($color, .2);
-}
 
 /*-- scss:rules --*/
-//$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
-//$web-font-path: "https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" !default;
-$web-font-path: "https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" !default;
 
 @if $web-font-path {
   @import url($web-font-path);
 }
 
 @font-face {
-  font-family: scite-icons;
-  src: local('scite-icons'), local('/scite-icons.woff2'),
-    url(https://cdn.scite.ai/assets/fonts/scite-icons/scite-icons.woff2?v=5)
-    format('woff2');
-}
-//Link
-%ahover {
-  text-decoration: $link-decoration!important;
+  font-family: 'scite-icons';
+  src: url('scite-icons.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
-.url, .download-link, .external{
+%ahover {
+  text-decoration: $link-decoration !important;
+}
+
+.url, .download-link, .external {
   color: $link-color;
-  //font-weight: $font-weight-medium;
   text-decoration: inherit;
-  &:hover{
+  &:hover {
     color: inherit;
     @extend %ahover;
   }
 }
+
 a:not([class]),
 .internal,
-.quarto-xref{
-  //color: inherit;
-  text-decoration: none!important;
-  &, &:hover{
+.quarto-xref {
+  text-decoration: none !important;
+  &, &:hover {
     @extend %ahover;
   }
 }
 
-a.orcid{
- i {color: $success;}
-}
-// Buttons
-.btn {
-  text-shadow: $text-shadow;
+a.orcid {
+  i { color: $success; }
 }
 
-// Buttons
 .btn-secondary,
 .btn-outline-secondary {
   color: $body-secondary-color;
 }
 
-// tweaking default keyboard settings
 kbd,
 .kbd {
   color: $body-color;
@@ -168,16 +157,15 @@ kbd,
   border-color: $table-border-color;
 }
 
-// Typography
 .text-secondary {
   color: $body-secondary-color;
 }
-.text-muted{
-  color: $text-muted  !important;
+
+.text-muted {
+  color: $text-muted !important;
 }
 
-// THM
-.theorem{
+.theorem {
   border-left: $theorem-border-width solid;
   border-radius: $border-radius;
   font-size: inherit;
@@ -186,103 +174,103 @@ kbd,
   overflow-wrap: break-word;
   padding: 0.4em 0.7em;
 
-  .theorem-title{
+  .theorem-title {
     overflow-wrap: anywhere;
   }
-  & > :last-child{
+  & > :last-child {
     margin-bottom: 0;
   }
 }
 
-// content
-main.content{
+main.content {
   dl {
     @include make-container();
     @include make-row();
   }
-  dd{padding-left: $spacer;
-    ul{
-        margin-top: calc(-2.5*$spacer);
-        margin-left: -$spacer;
-      }
+  dd {
+    padding-left: $spacer;
+    ul {
+      margin-top: calc(-2.5 * $spacer);
+      margin-left: -$spacer;
+    }
   }
   @include media-breakpoint-up(lg) {
-    > ul,> ol,> p {
+    > ul, > ol, > p {
       max-width: 90%;
     }
-    dt{@include make-col(3);}
-    dd{@include make-col(9);}
+    dt { @include make-col(3); }
+    dd { @include make-col(9); }
   }
   @include media-breakpoint-up(xl) {
-    dt{@include make-col(2);}
-    dd{@include make-col(10);}
+    dt { @include make-col(2); }
+    dd { @include make-col(10); }
   }
   .left {
     text-align: left;
     padding-left: 1em;
   }
-
   .right {
-    text-align:  $spacer;
+    text-align: $spacer;
     padding-right: $spacer;
   }
+
   p code:not(.sourceCode),
   li code:not(.sourceCode),
   td code:not(.sourceCode) {
-    @if variable-exists(mono-background-color) {
-      background-color: $mono-background-color;
-    } @else if variable-exists(code-bg) {
+    @if variable-exists(code-inline-bg) {
       background-color: $code-inline-bg;
+    } @else if variable-exists(mono-background-color) {
+      background-color: $mono-background-color;
     }
   }
 
-  .code-annotation-anchor{
+  .code-annotation-anchor {
     border-radius: 50%;
     font-size: 50%;
   }
 
- tr:not([class]):nth-child(even),
- tr.even{
-   background: $body-secondary-color;
-   color: $body-secondary-bg;
- }
- tr:not([class]):nth-child(odd),
- tr.odd {
-   background: $body-tertiary-bg;
-   color: $body-tertiary-color;
- }
+  tr:not([class]):nth-child(even),
+  tr.even {
+    background: $body-secondary-color;
+    color: $body-secondary-bg;
+  }
+  tr:not([class]):nth-child(odd),
+  tr.odd {
+    background: $body-tertiary-bg;
+    color: $body-tertiary-color;
+  }
 }
-#title-block-header{
-  .quarto-title-banner{
-    margin-bottom: calc($spacer/4);
-    @include media-breakpoint-up(lg) {
-      padding-top: calc($spacer/3);
-      padding-bottom: calc($spacer/3);
-    }
 
+#title-block-header {
+  .quarto-title-banner {
+    margin-bottom: calc($spacer / 4);
+    @include media-breakpoint-up(lg) {
+      padding-top: calc($spacer / 3);
+      padding-bottom: calc($spacer / 3);
+    }
     @include media-breakpoint-down(lg) {
-      padding-top: calc($spacer/4);
-      padding-bottom: calc($spacer/4);
+      padding-top: calc($spacer / 4);
+      padding-bottom: calc($spacer / 4);
     }
   }
-  .quarto-title-links{
+  .quarto-title-links {
     margin-top: $spacer;
-    .btn{font-weight: $font-weight-bold;}
+    .btn { font-weight: $font-weight-bold; }
   }
-  .abstract-block{
+  .abstract-block {
     border-left: 1px solid $primary;
     padding-left: $spacer;
-    .abstract{
+    .abstract {
       font-size: 0.9em;
-      .abstract{
+      .abstract {
         text-transform: uppercase;
         font-weight: $font-weight-bold;
       }
     }
-    .keywords{
+    .keywords {
       margin-top: $spacer;
       opacity: 0.8;
-      .keywords-title{
+      .keywords-title {
         text-transform: uppercase;
         font-size: 0.8em;
         opacity: 0.8;
@@ -290,27 +278,28 @@ main.content{
       }
     }
   }
-  .list-group-horizontal{
+  .list-group-horizontal {
     flex-wrap: wrap;
-    .quato-category{
+    .quato-category {
       text-wrap: nowrap;
     }
   }
   a.url {
     text-decoration: inherit;
     &:hover {
-       @extend %ahover;
+      @extend %ahover;
     }
   }
   .date {
     font-weight: $font-weight-bolder;
   }
 }
-#footer-block{
+
+#footer-block {
   @include media-breakpoint-up(sm) {
     max-width: 90%;
     margin-bottom: $spacer;
-    .lead{font-size: calc($lead-font-size*1.25);}
+    .lead { font-size: calc($lead-font-size * 1.25); }
   }
 
   font-size: $font-size-min;
@@ -322,12 +311,11 @@ main.content{
   }
   .quarto-footer-meta-contents,
   .quarto-footer-authors,
-  .quarto-footer-affiliations{
+  .quarto-footer-affiliations {
     margin-bottom: 0.1em;
   }
 
   .quarto-footer-meta-heading {
-    //text-transform: uppercase;
     margin-top: 1em;
     font-weight: $font-weight-normal;
   }
@@ -336,7 +324,7 @@ main.content{
     a {
       color: $body-color;
       &:hover {
-       @extend %ahover;
+        @extend %ahover;
       }
     }
   }
@@ -346,18 +334,16 @@ main.content{
   }
 }
 
-// Navbar
 .navbar {
   font-weight: 900;
 }
 .navbar-brand,
 .navbar-dark,
-.sidebar{
+.sidebar {
   font-weight: $font-weight-semibold;
 }
 .navbar-brand {
-  //@include text-shadow-sm($body-color);
-  img.navbar-logo{
+  img.navbar-logo {
     min-height: 42px;
   }
 }
@@ -365,7 +351,7 @@ main.content{
 .nav-footer {
   font-size: $font-size-foot;
 }
-//heading
+
 h1,
 h2 {
   color: if(
@@ -381,39 +367,40 @@ h2 {
 h1.title {
   margin-top: 0;
 }
-.supervised{
+.supervised {
   text-decoration: wavy underline;
 }
-.references{
+.references {
   font-size: $font-size-sm;
   color: rgba($body-color, .6);
 }
 
 .math,
-.unit{
+.unit {
   font-family: $font-family-serif;
 }
 
-img.zoom{
-  transition:transform 0.25s ease;
-  &:hover{
-    -webkit-transform:scale(1.5); /* or some other value */
-    transform:scale(1.5);
+img.zoom {
+  transition: transform 0.25s ease;
+  &:hover {
+    transform: scale(1.5);
   }
 }
+
 .figure,
 .gslside-media,
-.gslide-image{
+.gslide-image {
   background-color: $body-bg;
   .quarto-figure {
-    margin-bottom: calc($spacer/2);
+    margin-bottom: calc($spacer / 2);
   }
 }
+
 figure > figcaption.quarto-float-caption-bottom {
-  margin-bottom: calc($spacer/4);
+  margin-bottom: calc($spacer / 4);
 }
 figure > figcaption.quarto-float-caption-top {
-  margin-top: calc($spacer/4);
+  margin-top: calc($spacer / 4);
 }
 
 .quarto-layout-panel > figure > figcaption,
@@ -421,39 +408,51 @@ figure > figcaption.quarto-float-caption-top {
   margin-top: 10pt;
 }
 
-/*biblio*/
-.bib-me{
+/* biblio */
+.csl-entry {
+  padding-left: 2.5rem;
+  text-indent: -2.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.bib-prefix {
+  font-weight: $font-weight-semibold;
+  margin-right: 0.25rem;
+}
+
+.bib-me {
   font-weight: $font-weight-bolder;
 }
-.bib-supervised{
-  font-weight: $font-weight-semibold;
-  text-decoration: $green wavy underline;
-}
-.bib-title,
-.bib-inbooktitle{}
 
+.bib-supervised {
+  font-weight: $font-weight-semibold;
+  text-decoration: wavy underline;
+  text-decoration-color: var(--df-supervised-underline, $green);
+  text-underline-offset: 0.18em;
+}
 .bib-journal,
 .bib-booktitle,
 .bib-collectiontitle,
-.bib-proceedingtitle{
+.bib-proceedingtitle {
   font-style: italic;
 }
-.bib-date{
+.bib-date {
   font-weight: $font-weight-bolder;
 }
-.bib-note{
+.bib-note {
   color: $text-muted;
   font-size: $font-size-sm;
 }
-/*print*/
+
+/* print */
 @media print {
   #quarto-header,
   #footer-block,
-  .page-navigaton,
+  .page-navigation,
   .giscus,
-  .nav-footer{
+  .nav-footer {
     display: none;
   }
-  dt{@include make-col(2);}
-  dd{@include make-col(10);}
+  dt { @include make-col(2); }
+  dd { @include make-col(10); }
 }

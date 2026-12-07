@@ -14,6 +14,8 @@
 [Jekyll-github]: http://github.com/jekyll/jekyll "Browse Jekyll on GitHub"
 [JQuery]: https://jquery.com/ "jQuery: The Write Less, Do More, JavaScript Library"
 [LaTeX]: http://www.latex-project.org/ "TeX/LaTeX is a document preparation system."
+[BibTeX]: https://www.bibtex.org/ "BibTeX reference and tools"
+[BibLaTeX]: https://ctan.org/pkg/biblatex "Sophisticated Bibliographies in LaTeX"
 [Liquid]: https://shopify.github.io/liquid/ " Liquid is a templating language to process templates."
 [Markdown]: https://daringfireball.net/projects/markdown/ "Markdown is a lightweight markup language with plain text formatting syntax. It is developed by John Gruber."
 [Make]: https://en.wikipedia.org/wiki/Make_(software) "Make is a build automation tool that automatically builds from source code by reading files called Makefiles which specify how to derive the targeted build. "

@@ -8,16 +8,14 @@ description: >
 #toc: false
 image: https://dfolio.fr/images/research/ferromagnetic.webp
 bibliography: [../../references.bib,../../dfolio.bib]
-format:
-  html:
-    include-in-header: ../../../html/mathjax.html
-    html-math-method: mathjax
+html-math-method: mathjax
 author-block: true
 categories: 
   - Magnetic microrobots
 ---
 
 ## Magnetization {#sec-magnetization}
+
 Any magnetic material will produce an auxiliary field[^magnetic-field] $\vb{H}$-field both in the space around it and within its own volume $V_m$.
 The significance of this auxiliary field relies on
 the relationship between$\vb{H}$ and its _magnetization_ $\vb{M}$ that depends on the type of

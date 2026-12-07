@@ -29,6 +29,11 @@ listing:
     sort: "date desc"
     fields: [image, date, title, reading-time, categories, description]
     
+  - id: posts-2026
+    contents:  "2026/*"
+    sort: "date desc"
+    fields: [image, date, title, reading-time, categories, description]
+    
   - id: posts-2018
     contents:  "2018/*"
     sort: "date desc"
@@ -38,6 +43,12 @@ aliases:
   - /articles/index.html
 canonical-url: https://dfolio.fr/posts/index.html
 ---
+
+### 2026
+
+:::{#posts-2026}
+:::
+
 
 ### 2024
 

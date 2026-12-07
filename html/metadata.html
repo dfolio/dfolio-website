@@ -1,6 +1,134 @@
-<script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+$if(noindex)$<meta name="robots" content="noindex, nofollow">$endif$
+$for(author-meta)$<meta name="author" content="$author-meta$">$endfor$
+$if(date-meta)$<meta name="dcterms.date" content="$date-meta$">$endif$
+$if(keywords)$<meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$">$endif$
+$if(description-meta)$<meta name="description" content="$description-meta$">$endif$
+<title>$if(title-prefix)$$title-prefix$ – $endif$$pagetitle$</title>
+$if(canonical)$<link rel="canonical" href="$canonical$">$endif$
+$if(rss)$<link rel="alternate" type="application/rss+xml" title="$if(title-prefix)$$title-prefix$$elseif(website.name)$$website.name$$endif$" href="$rss$">$endif$
+$if(googleapis)$
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+$endif$
+$if(google-analytics.tracking-id)$
+<link rel="preconnect" href="https://www.googletagmanager.com">
+$endif$
+$if(website.site-url)$<link rel="sitemap" type="application/xml" title="Sitemap" href="$website.site-url$/sitemap.xml">$endif$
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
+<link rel="mask-icon" href="/images/favicons/safari-pinned-tab.svg" color="#2fa4e7">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<meta name="theme-color" content="#2fa4e7">
+<meta name="color-scheme" content="light dark">
+$if(google-site-verification)$<meta name="google-site-verification" content="$google-site-verification$">$endif$
+$if(msvalidate)$<meta name="msvalidate.01" content="$msvalidate$">$endif$
+$if(scite-badge)$<link rel="preload" href="https://cdn.scite.ai/assets/fonts/scite-icons/scite-icons.woff?v=5" as="font" type="font/woff2" crossorigin>$endif$
+$if(site)$<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "$if(site.name)$$site.name$$else$$pagetitle$$endif$"$if(site.alternate-name)$,
+  "alternateName": [$for(site.alternate-name)$"$it$"$sep$, $endfor$]$endif$$if(site.url)$,
+  "url": "$site.url$"$endif$
+}</script>$endif$
+$if(profile)$<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage"$if(date)$,
+  "dateCreated": "$date$"$endif$$if(date-modified)$,
+  "dateModified": "$date-modified$"$endif$,
+  "mainEntity": [$json-author.html()$]
+}</script>$endif$
+$if(citation)$<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "author": [$json-author.html()$]$if(date)$,
+  "dateCreated": "$date$"$endif$$if(date-modified)$,
+  "dateModified": "$date-modified$"$endif$$if(title)$,
+  "headline": "$title$"$endif$$if(image)$,
+  "image": [$for(image)$"$image$"$sep$, $endfor$]$endif$$if(abstract)$,
+  "abstract": "$abstract$"$endif$$if(links)$,
+  "archivedAt": [$for(links)$"$it.href$"$sep$, $endfor$]$endif$
+}</script>$endif$
+$if(post)$<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "author": [$json-author.html()$]$if(date)$,
+  "dateCreated": "$date$"$endif$$if(date-modified)$,
+  "dateModified": "$date-modified$"$endif$,
+  "datePublished": "$if(datePublished)$$datePublished$$else$$date$$endif$"$if(title)$,
+  "headline": "$title$"$endif$$if(image)$,
+  "image": [$for(image)$"$image$"$sep$, $endfor$]$endif$$if(abstract)$,
+  "abstract": "$abstract$"$endif$$if(description)$,
+  "description": "$description$"$endif$$if(links)$,
+  "sameAs": [$for(links)$"$it.href$"$sep$, $endfor$]$endif$
+}</script>$endif$
+$if(course)$
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Course"$if(title)$,
+  "name": "$title$"$endif$$if(description)$,
+  "description": "$description$"$endif$$if(affiliations)$,
+  "provider": [$for(affiliations)$
+  {
+    "@type": "Organization",
+    "name": "$it.name$"$if(it.url)$,
+    "sameAs": "$it.url$"$endif$
+  }$sep$, $endfor$]$endif$$if(skills)$,
+  "about": [$for(skills)$"$it$"$sep$, $endfor$]$endif$$if(availableLanguage)$,
+  "inLanguage": [$for(availableLanguage)$"$it$"$sep$, $endfor$]$elseif(lang)$,
+  "inLanguage": "$lang$"$endif$$if(coursePrerequisites)$,
+  "coursePrerequisites": [$for(coursePrerequisites)$"$it$"$sep$, $endfor$]$endif$$if(datePublished)$,
+  "datePublished": "$datePublished$"$elseif(date)$,
+  "datePublished": "$date$"$endif$$if(educationalLevel)$,
+  "educationalLevel": "$educationalLevel$"$endif$$if(image)$,
+  "image": [$for(image)$"$image$"$sep$, $endfor$]$endif$,
+  "hasCourseInstance": [{
+    "@type": "CourseInstance",
+    "courseMode": "Onsite"$if(courseWorkload)$,
+    "courseWorkload": "$courseWorkload$"$endif$$if(by-author)$,
+    "instructor": [$json-author.html()$]$endif$
+  }]
+}</script>
+$endif$
+
+$if(video)$
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "$if(video.name)$$video.name$$else$$title$$endif$",
+  "description": "$if(video.description)$$video.description$$else$$description$$endif$"$if(video.thumbnailUrl)$,
+  "thumbnailUrl": [$for(video.thumbnailUrl)$"$it$"$sep$, $endfor$]$elseif(image)$,
+  "thumbnailUrl": [$for(image)$"$it$"$sep$, $endfor$]$endif$$if(video.uploadDate)$,
+  "uploadDate": "$video.uploadDate$"$endif$$if(video.duration)$,
+  "duration": "$video.duration$"$endif$$if(video.url)$,
+  "contentUrl": "$video.url$"$endif$$if(video.embedUrl)$,
+  "embedUrl": "$video.embedUrl$"$endif$
+}</script>
+$endif$
+
+$if(breadcrumb)$
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [$for(breadcrumb)$
+  {
+    "@type": "ListItem",
+    "position": $it.position$,
+    "name": "$it.name$",
+    "item": "$it.item$"
+  }$sep$, $endfor$]
+}</script>
+$endif$
+$if(ads.adsense)$<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$ads.adsense$" crossorigin="anonymous" cookie-consent="targeting"></script>$endif$
+$if(google-analytics.tracking-id)$
+<script async src="https://www.googletagmanager.com/gtag/js?id=$google-analytics.tracking-id$" cookie-consent="tracking"></script>
+<script type="text/plain" cookie-consent="tracking">
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
 gtag('consent', 'default', {
   'ad_storage': 'denied',
   'ad_user_data': 'denied',
@@ -9,126 +137,35 @@ gtag('consent', 'default', {
   'functionality_storage': 'denied',
   'personalization_storage': 'denied',
   'security_storage': 'denied',
-  'wait_for_update': 500,
+  'wait_for_update': 500
 });
-dataLayer.push({'gtm.start': new Date().getTime(), 'event': 'gtm.js'});
-</script>
-<script src="https://app.enzuzo.com/apps/enzuzo/static/js/__enzuzo-cookiebar.js?uuid=d1882dd0-fb2a-11ee-b3a5-177b1f5f1eb3"></script>
-<meta charset="utf-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-$for(author-meta)$<meta name="author" content="$author-meta$" />$endfor$
-$if(date-meta)$<meta name="dcterms.date" content="$date-meta$" />$endif$
-$if(keywords)$<meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$" />$endif$
-$if(description-meta)$<meta name="description" content="$description-meta$" />$endif$
-<title>$if(title-prefix)$$title-prefix$ – $endif$$pagetitle$</title>
-$if(rss)$<link rel="alternate" type="application/rss+xml" title="$title-prefix$" href="$rss$" >$endif$
-$if(googleapis)$
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+gtag('config', '$google-analytics.tracking-id$');
+$if(google-analytics.user-data.sha256-email)$
+gtag('set', 'user_data', {
+  'sha256_email_address': '$google-analytics.user-data.sha256-email$',
+  'address': {
+    'first_name': '$google-analytics.user-data.first-name$',
+    'last_name': '$google-analytics.user-data.last-name$',
+    'country': '$google-analytics.user-data.country$'
+  }
+});
 $endif$
-$if(google-analytics.tracking-id)$
-<link rel="preconnect" href="https://www.googletagmanager.com/">
-$endif$
-<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-<link rel="manifest" href="/manifest.json" crossOrigin="use-credentials">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"> <!-- sizes="180x180" -->
-<link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
-<link rel="mask-icon" href="/images/favicons/safari-pinned-tab.svg" color="#2fa4e7">
-<link rel="shortcut icon" href="/favicon.ico" sizes="any" type="image/x-icon">
-<meta name="msapplication-TileColor" content="#2fa4e7" />
-<meta name="msapplication-config" content="/browserconfig.xml">
-<meta name="theme-color" content="#2fa4e7" >
-<meta name="color-scheme" content="light dark" />
-$if(google-site-verification)$<meta rel="google-site-verification" content="$google-site-verification$" />$endif$
-$if(msvalidate)$<meta rel="msvalidate.01" content="$msvalidate$" />$endif$
-$if(scite-badge)$<link rel="preload" href="https://cdn.scite.ai/assets/fonts/scite-icons/scite-icons.woff?v=5" as="font" type="font/woff2" crossorigin>$endif$
-$if(website)$<script type="application/ld+json">{"@context" : "https://schema.org",  "@type" : "WebSite", "name" : "dfolio' website", "alternateName" : ["Website of David FOLIO","dfolio", "David FOLIO"], "url" : "https://dfolio.fr/" }</script>$endif$
-$if(profile)$<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "dateCreated": "$date$", "dateModified": "$date-modified$", "mainEntity": $json-author.html()$ }</script>$endif$
-$if(citation)$<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "author":  [$json-author.html()$], "dateCreated": "$date$", "dateModified": "$date-modified$", "headline": "$title$", $if(image)$"image": [$for(image)$"$image$"$sep$, $endfor$], $endif$ $if(abstract)$"abstract": "$abstract$", $endif$$if(links)$"archivedAt": [$for(links)$"$links.href$"$sep$, $endfor$], $endif$"hasPart": [{"@id": "$citation.citation-key$", "@type": "PublicationIssue", "name": "$title$", "datePublished": "$date$" $if(citation.number)$, "issueNumber": "$citation.number$"$endif$$if(citation.container-title)$, "isPartOf": {"@type": "PublicationVolume", "name": "$citation.container-title$"$if(citation.issn)$, "issn": "$citation.issn$"$endif$$if(citation.volume)$, "volumeNumber": "$citation.volume$"$endif$$if(citation.publisher)$, "publisher": "$citation.publisher$"$endif$}$endif$}]}</script>$endif$
-$if(post)$<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "author":  [$json-author.html()$],
-  "dateCreated": "$date$",
-  "dateModified": "$date-modified$",
-  "datePublished": $if(datePublished)$"$datePublished$"$else$"$date$"$endif$,
-  "headline": "$title$"
-  $if(image)$, "image": [$for(image)$"$image$"$sep$, $endfor$]$endif$
-  $if(abstract)$, "abstract": "$abstract$"$endif$
-  $if(description)$, "description": "$description$"$endif$
-  $if(links)$, "sameAs": [$for(links)$"$links.href$"$sep$, $endfor$]$endif$
-}</script>$endif$
-$if(course)$<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "$title$",
-  "description": "$description$",
-  $if(affiliations)$
-  "provider": {
-    "@type": "Organization",
-    "name": "$for(affiliations)$$affiliations.name$$sep$- $endfor$",
-    "sameAs": "$for(affiliations)$$affiliations.url$$sep$- $endfor$"
-  },$endif$
-  $if(skills)$"about": [$for(skills)$"$skills$"$sep$,$endfor$],$endif$
-  $if(availableLanguage)$"availableLanguage": [$for(availableLanguage)$"$availableLanguage$"$sep$,$endfor$],
-  $else$$if(lang)$"availableLanguage": "$lang$", $endif$$endif$
-  $if(lang)$"inLanguage": "$lang$", $endif$
-  $if(coursePrerequisites)$"coursePrerequisites": [$for(coursePrerequisites)$"$coursePrerequisites$"$sep$,$endfor$],$endif$
-  $if(datePublished)$"datePublished": "$datePublished$",
-  $else$$if(date)$"datePublished": "$date$",$endif$$endif$
-  $if(educationalLevel)$"educationalLevel": "$educationalLevel$", $endif$
-  $if(image)$"image": [$for(image)$"$image$"$sep$, $endfor$], $endif$
-  "hasCourseInstance": [{
-      "@type": "CourseInstance",
-      "courseMode": "Onsite",
-      $if(courseWorkload)$"courseWorkload": "$courseWorkload$",$endif$
-      $if(author)$"instructor": [$json-author.html()$]$endif$
-    }],
-  "offers": [{
-    "@type": "Offer",
-    "category": "Subscription"
-  }]
-}</script>$endif$
-$if(video)$<script type="application/ld+json">{
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": $if(video.name)$"$video.name$"$else$"$title$"$endif$,
-      "description": $if(video.description)$"$video.description$"$else$"$description$"$endif$,
-      "thumbnailUrl": [$if(video.thumbnailUrl)$$for(video.thumbnailUrl)$"$video.thumbnailUrl$"$sep$, $endfor$$else$$if(image)$$for(image)$"$image$"$sep$, $endfor$$endif$$endif$]
-      $if(video.uploadDate)$, "uploadDate": "$video.uploadDate$"$endif$
-      $if(video.duration)$, "duration": "$video.duration$"$endif$
-      $if(video.url)$, "contentUrl": "$video.url$"$endif$
-      $if(video.embedUrl)$, "embedUrl": "$video.embedUrl$"$endif$
-}</script>$endif$
-$if(breadcrumb)$<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [$for(breadcrumb)${
-    "@type": "ListItem",
-    "position": $breadcrumb.position$,
-    "name": "$breadcrumb.name$",
-    "item": "$breadcrumb.item$"
-  }$sep$, $endfor$]
-}</script>$endif$
-$if(ads.pub)$<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-$ads.pub$" crossorigin="anonymous"></script>
-$if(ads.amp)$<script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js" data-cookie-consent="targeting"></script>$endif$
-$endif$
-$if(google-analytics.tracking-id)$
-<script async src="https://www.googletagmanager.com/gtag/js?id=$google-analytics.tracking-id$"></script>
-<script type="text/plain" cookie-consent="tracking">
-gtag('set','user_data',{'sha256_email_address': "7edfb721cba3efa892eeec9a170e82cee022de82f20c30a2f548f756263c086f",
-'address': {"first_name": "David", "last_name": "FOLIO","country": "FR"}})
-</script>
-$endif$
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+</script>$endif$
+$if(ads.google-tag-manager)$<script cookie-consent="tracking">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MWQGCQ6');</script>
-<!-- End Google Tag Manager -->
+})(window,document,'script','dataLayer','$ads.google-tag-manager$');</script>$endif$
+$if(math)$
+<script>
+window.MathJax = {
+  loader: {
+    load: ['[tex]/physics', '[tex]/mhchem']
+  },
+  tex: {
+    packages: {'[+]': ['physics', 'mhchem']},
+    tags: 'ams'
+  }
+};
+</script>
+$endif$

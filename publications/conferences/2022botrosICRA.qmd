@@ -46,6 +46,12 @@ links:
     class: "btn btn-primary btn-sm"
     href: https://hal.archives-ouvertes.fr/hal-03758955
     rel: noopener nofollow
+  - name: "PDF"
+    aria-label: "PDF"
+    icon: "bi bi-file-pdf"
+    class: "btn btn-danger btn-sm"
+    href: /pdf/publications/2022botrosicra-slides.pdf
+    rel: noopener nofollow
 citation: 
   citation-key: 2022botrossICRA
   language: en-US

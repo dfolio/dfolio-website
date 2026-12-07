@@ -1,6 +1,6 @@
 ---
 date: 2023-04-18 17:26:02 +0100
-aliases:  
+aliases:
   - /research/microrobotics/magnetic-microrobot/magnetic-actuation/index.html
   - /research/microrobotics/magnetic-actuation.html
 canonical-url: https://dfolio.fr/research/microrobotics/magnetic-microrobot/magnetic-actuation.html
@@ -12,10 +12,14 @@ description: >
 #toc: false
 image: https://dfolio.fr/images/research/magnetic-actuation-a.webp
 bibliography: [../../references.bib,../../dfolio.bib]
-format:
-  html:
-    include-in-header: ../../../html/mathjax.html
-    html-math-method: mathjax
+html-math-method: mathjax
+# mathjax:
+#   mhchem: false
+#   tex:
+#     packages:
+#       - base
+#       - ams
+#       - physics
 author-block: true
 categories: 
   - Magnetic microrobots
@@ -77,7 +81,6 @@ the auxiliary field[^magnetic-field] $\vb{H}$ ([A/m]{.unit}) as:
 \vb{B}=\mu_0\left(\vb{H}+\vb{M}\right)=\mu\vb{H}\label{eq-BH}
 \end{equation}
 
-
 [^magnetic-field]: Some authors call $\vb{H}$ the magnetic field.  In fact, Sommerfeld [@sommerfeld1964electrodynamics, p45] opines that "The unhappy term 'magnetic field' for $\vb{H}$ should be avoided as far as possible" [@griffiths2017introduction].
 
 In free space $\vb{M}=0$, that is outside a magnetic material $\vb{B}$ and $\vb{H}$ are almost identical, both fields point in the
@@ -96,3 +99,4 @@ In contrast,  bead pulling remains a more appropriate propulsion scheme in the a
 To maximize either the magnetic pulling
 force \eqref{eq-Fm} or the torque \eqref{eq-Tm}, the microrobot should possess
 strong magnetization $\vb{M}$, which depends on its [magnetic properties](magnetic-properties.qmd).
+

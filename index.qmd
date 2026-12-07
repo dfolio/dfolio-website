@@ -1,13 +1,12 @@
 ---
 date: 2023-02-24 13:35:12.1522179552 +0200
-aliases: 
+aliases:
   - /home/
 canonical-url: https://dfolio.fr/
 pagetitle: "dfolio' website homepage"
-description: 'dfolio website is for sharing my projects, activities and others...'
+description: "D. Folio is an associate professor (Dr. Habil) at INSA Centre Val de Loire, researching in microrobotics."
 keywords: [dfolio, D. David, Folio FOLIO, dfolio website]
 image: "/favicon.svg"
-image-width: 80%
 image-alt: "D. Folio website logo"
 section-divs: false
 toc: false
@@ -18,7 +17,7 @@ about:
   links:
     - aria-label: "GitHub"
       icon: github
-      href:  https://github.com/dfolio
+      href: https://github.com/dfolio
     - aria-label: "Orcid"
       text: "{{< ai orcid title='orcid' >}}"
       href: https://orcid.org/0000-0001-9430-6091
@@ -50,40 +49,41 @@ about:
       text: "{{< fa brands keybase title='keybase profile' >}}"
       href: https://keybase.io/dfolio
 anchor-sections: false
-search: false
 listing:
   id: index-links
   categories: false
   type: grid
-  fields: [image, title, subtitle, categories, description,  date]
-  contents: 
+  fields: [image, title, subtitle, categories, description, date]
+  contents:
     - /teaching/index.qmd
     - /research/index.qmd
-    #- /research/references.qmd
     - /publications/index.qmd
-#max-width:850px;
 freeze: false
 ---
 
 ::: {.content-visible when-profile="free"}
-:::{.callout-warning}
-My personal website is now migrating to <https://dfolio.fr>
-This old <http://dfolio.free.fr> remains. 
-But without guarantees that it will be up-to-date as mush as it will be on <https://dfolio.fr> (see the [history](https://dfolio.fr/about/history.qmd) page for some information).
+::: {.callout-warning}
+My personal website is now migrating to <https://dfolio.fr>.
+This old <http://dfolio.free.fr> remains, but without guarantees that it will be up-to-date as much as it will be on <https://dfolio.fr> (see the [history](https://dfolio.fr/about/history.qmd) page for more information).
 :::
 :::
 
 ::: column-page
 # Welcome to dfolio' personal website
+
 ::: {.content-visible unless-profile="free"}
 This is the new version of my personal webpage.
 :::
+
 This website provides an overview of my activities as an Associate Professor ([Dr. Habil](publications/thesis/folio2021hdr.qmd)) at [INSA Centre Val de Loire](http://www.insa-centrevaldeloire.fr/en){.url rel="noopener noreferrer" lang="fr"}.
-These activities include my [research](/research/index.qmd) and [teaching](/teaching//index.qmd).
-\
-Additionally, one may also find some [more personal](posts/index.qmd) content that I want to share to a global audience, justifying the fact that my website is primarily in English, despite my French nationality.
+These activities include my [research](/research/index.qmd) and [teaching](/teaching/index.qmd).
+
+Additionally, one may also find some [more personal](posts/index.qmd) content that I want to share with a global audience, justifying the fact that my website is primarily in English, despite my French nationality.
 :::
 
 ::: {#index-links .column-screen-inset-right}
-
 :::
+
+
+
+

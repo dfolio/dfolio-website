@@ -28,7 +28,8 @@ code-block-border-left: true
 execute:
   freeze: true
 
-engine: knitr
+# engine: knitr
+breadcrumb: true
 # Default author
 author:
   name: David Folio

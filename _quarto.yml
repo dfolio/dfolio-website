@@ -5,36 +5,34 @@ project:
     port: 8080
     browser: true
     watch-inputs: true
-    #navigate: true
   resources:
     - CNAME
-    #- "netlify.toml"
     - "_headers"
     - "ads.txt"
     - "DavidFOLIO.asc"
     - "favicon.svg"
-    - "images/favicons/*"
-    - "images/index.html"
-    - "media/*"
-    - "pdf/"
-    - "pdf/teaching/index.html"
-    - "pdf/research/index.html"
-    # Things that need to be at the site root
-    - "browserconfig.xml"
-    - "keybase.txt"
-    - "26debdd5c70948148dc25915bd7777ae.txt"
-    - "yandex_6973f7dbef8d9fa8.html"
-    #- "sw.js"
-    #- "sw.js.map"
-    #- "workbox-6e69b5da.js"
-    #- "workbox-6e69b5da.js.map"
-    - "injectManifest.js"
-
+    - favicon.ico
+    - favicon.webp
+    - apple-touch-icon.png
+    - manifest.json
+    - browserconfig.xml
+    - keybase.txt
+    - robots.txt
+    - 26debdd5c70948148dc25915bd7777ae.txt
+    - yandex_6973f7dbef8d9fa8.html
+    - images/favicons/*
+    - images/index.html
+    - media/*
+    - pdf/
+    - pdf/teaching/index.html
+    - pdf/research/index.html
+    - sw.js
 
 website:
+  bread-crumbs: true
   title: &title "dfolio' website"
   description: &description "D. Folio is an associate professor (Dr. Habil) at INSA Centre Val de Loire, researching in microrobotics."
-  image: &logo "favicon.svg"
+  image: &logo "/favicon.svg"
   favicon: *logo
   #site-url: https://dfolio.free.fr
   #site-url: https://dfolio.quarto.pub
@@ -42,28 +40,28 @@ website:
   repo-url: https://github.com/dfolio/dfolio-website
   search: true
 
-  comments:
-    giscus:
-      repo: dfolio/dfolio
-      loading: lazy
-
-#  cookie-consent:
-#    style: simple
-#    type: implied
-#    palette: dark
-#    policy-url: https://dfolio.fr/about/privacy.html
+  cookie-consent:
+    style: simple
+    type: implied
+    palette: dark
+    policy-url: https://dfolio.fr/about/privacy.html
 
   google-analytics:
 #    #tracking-id: 'G-P49B92C60B'
     tracking-id: 'G-TVHK4RZ89K'
 #    #tracking-id: G-XQNLKMV9YH
-#    version: 4
     anonymize-ip: true
+    storage: cookies
+    user-data:
+       sha256-email: "7edfb721cba3efa892eeec9a170e82cee022de82f20c30a2f548f756263c086f"
+       first-name: "David"
+       last-name: "FOLIO"
+       country: "FR"
 
   open-graph:
     locale: en_US
-    site-name: "dfolio' website"
-    image: "/favicon.svg"
+    site-name: *title
+    image: *logo
 
   reader-mode: true
   page-navigation: true
@@ -71,12 +69,10 @@ website:
   page-footer:
     border: false
     left: |
-        [&copy; 2004&ndash;2023, {{< fa at title="at" >}} [Folio David](/about/index.qmd) [{{< fa key title="gpg public key" >}}](/DavidFOLIO.asc).]{.copyright aria-label="copyright"}
+        [&copy; 2004&ndash;2026, {{< fa at title="at" >}} [Folio David](/about/index.qmd) [{{< fa key title="gpg public key" >}}](/DavidFOLIO.asc).]{.copyright aria-label="copyright"}
         [[![](https://i.creativecommons.org/l/by/4.0/80x15.png "Creative Commons License"){fig-alt="CC by 4.0"}](/about/license.qmd "Site licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)")]{.d-none .d-lg-inline}
-#      © 2004–2023, <i class="fa-solid fa-at" title="at" aria-label="at"></i> <a href="https://dfolio.fr/about/index.html">Folio David</a>.
-#      <span class="d-none d-lg-inline"><a href="../about/license.html" title="Site licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)"><img src="https://i.creativecommons.org/l/by/4.0/80x15.png" title="Creative Commons License" alt="CC by 4.0"></a></span>
-    center: |
-        [Cookie Preferences](#manage_cookies){#manage_cookies}
+
+    center: ""
     right: &links
       - aria-label: "GitHub"
         icon: github
@@ -126,10 +122,8 @@ website:
     left:
       - text: "About"
         href: about/index.qmd
-      #- sidebar:teaching
       - text: "Teaching"
         href: teaching/index.qmd
-      #- sidebar:research
       - text: "Research"
         href: research/
       - text: "Publications"
@@ -137,10 +131,6 @@ website:
       - text: "Posts"
         href: posts/index.qmd
     tools:
-    #   - icon: save
-    #     menu:
-    #       - text: ""
-    #         url:  "#"
       - icon: github
         href: https://github.com/dfolio
         text: "Visit D. Folio GitHub profile"
@@ -149,9 +139,7 @@ website:
         text: "Sponsor D. Folio"
   sidebar:
     - id: about
-      #collapse-level: 1
       title: "About"
-      #style: "docked"
       style: "floating"
       contents:
         - about/index.qmd
@@ -175,7 +163,6 @@ website:
     - id: research
       title: "Research"
       collapse-level: 1
-      #align: left
       contents:
         - research/index.qmd
         - research/supervisions.qmd
@@ -222,6 +209,10 @@ website:
             href: research/cnu61/qualification.qmd
           - text: "Recommandations^[fr]{.badge .rounded-pill .bg-primary}^"
             href: research/cnu61/recommandations.qmd
+    - id: posts
+      title: "Posts"
+      contents:
+        - posts/index.qmd
 
 # Metadata stuff
 title-prefix: *title
@@ -238,10 +229,9 @@ format:
     minimal: true
     from: markdown+emoji
     date-modified: last-modified
-    #highlight: null
-    #mathjax: null
     canonical-url: true
     html-math-method: plain
+    # math: false
     default-image-extension: webp
     toc: true
     anchor-sections: true
@@ -255,14 +245,15 @@ format:
     strip-comments: true
     smooth-scroll: true
     theme:
-      dark: [scss/common.scss,scss/dark.scss]
-      light: [scss/common.scss,scss/light.scss]
-      #light: flatly
-      #dark: darkly
+      dark:
+        - scss/common.scss
+        - scss/dark.scss
+      light:
+        - scss/common.scss
+        - scss/light.scss
+    respect-user-color-scheme: true
 
-    #css: styles.css
-
-    template: html/template.html
+    # template: html/template.html
     template-partials:
       - html/metadata.html
       - html/title-block.html
@@ -271,15 +262,10 @@ format:
       - html/after-body.html
       - html/json-author.html
 
-#page-layout: full
-#bibliography: [research/references.bib]
 csl: research/Thesis-ieee-style.csl
-#csl: /research/nature-no-et-al.csl
-#biblio-style: ieee
-#biblatex: true
 
 execute:
-  freeze: auto
+  freeze: false  # auto
   echo: false
   message: false
   warning: false
@@ -288,9 +274,10 @@ crossref:
   eq-title: Eq       # (default is "Equation")
   #tbl-title: Tbl     # (default is "Table")
 
-
+openai-domain-verification: "dv-BXJOOYXTwFo0zmjjjZnnCMap"
 google-site-verification: "2LKsKZuNGSvXTnIpJyX2dJKhpug9PmKo88MIFWhdOTo"
 optimize: true
 ads:
-  pub: 8144330076490130
+  google-tag: "GTM-MWQGCQ6"
+  adsense: "ca-pub-8144330076490130"
   amp: true

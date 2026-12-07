@@ -27,6 +27,7 @@ Further details [about me](../about/dfolio.qmd):
   - [CV](https://cv.hal.science/david-folio){rel="noopener noreferrer" .url} from [{{< ai hal title='HAL archive ouverte' >}} HAL](https://cv.hal.science/david-folio){rel="noopener noreferrer" .url}
   - [Rapport d'activité^[fr]{.badge .rounded-pill .bg-primary}^](/pdf/2022_rapport-activite_dfolio-en.pdf){rel="nofollow" .download-link .fr lang="fr" download="2022_rapport-activite_dfolio-en.pdf"}  [(issued 2022)]{.text-muted}
 
+
 ## Researches as Associate Professor {#sec-career-tenure}
 
 :::{.grid}
@@ -36,7 +37,7 @@ School (<abbr lang="fr" title='École Nationale Supérieur d’Ingénieurs'>ENSI
 involved in the life of the Institute.
 :::
 :::{.d-none .d-md-block .g-col-md-4 }
-![](/images/INSA_cvL.svg  "Logo of INSA Centre Val de Loire"){fig-alt="INSA-CVL"}
+![](/images/INSA_CVL.svg  "Logo of INSA Centre Val de Loire"){fig-alt="INSA-CVL"}
 :::
 :::
 [^1]: {{< var INSA-CVL >}} (INSA CVL) was created in 2014 by the merge of 
